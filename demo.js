@@ -8,11 +8,13 @@ import model from './src/model.js';
 
 const $ = id => document.getElementById(id), COLOR = { new: '#2fae8f', now: '#cf8431', played: '#f6f1e4', bad: '#ff7d6b', hair: '#30454a', soft: '#b1c7c4' };
 const BONES = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [5, 9, 13, 17, 0], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]], PENTATONIC = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22];
-let now = null, sound = null, voice = 'new', started = 0, clock = null, chosen = 'a neighbour rises with every note';
+let now = null, sound = null, voice = 'new', camera = 'live', started = 0, clock = null, chosen = 'a neighbour rises with every note';
 
 function analyse(name) {
   const s = session({ seed: 7, ...scenes[name]() }), want = merge(s.attacks);
-  const fresh = run(s, new ContactDetector(model, { width: s.width, height: s.height, lag: s.lag, tuneLag: false })).hits.map(h => ({ time: h.time, id: h.id }));
+  // Like a live camera: the picture is late and holds joint positions only. Best case: in time, with the motion between frames.
+  const late = camera === 'live' ? .04 : 0, seen = late ? { ...s, frames: s.frames.map(f => ({ ...f, extra: undefined })) } : s;
+  const fresh = run(seen, new ContactDetector(model, { width: s.width, height: s.height, lag: late ? -late : s.lag, tuneLag: false }), late ? { latency: late } : {}).hits.map(h => ({ time: h.time, id: h.id }));
   const old = [1, 2, 3].map(every => {
     let hits = runBaseline(s, { offset: s.lag, every }).hits; const k = want.length ? bestShift(want, merge(hits.map(h => h.time))) : 0; hits = hits.map(h => ({ time: h.time + k, id: h.id }));
     const r = score({ reference: want.map(t => ({ t })), found: merge(hits.map(h => h.time)) }); return { hits, gain: 2 * r.matched - r.found, fps: 60 / every };
@@ -37,14 +39,14 @@ function hands(t) {
 }
 
 function lanes(t) {
-  const [g, w, h] = fit($('lanes')), left = Math.min(150, w * .26), x = v => left + (w - left - 16) * v / now.end, rows = [['What was played', 'played'], ['Current tracker', 'now'], ['New detector', 'new']], size = Math.max(12, Math.min(15, w / 60)); g.font = `${size}px system-ui,sans-serif`; g.textBaseline = 'middle';
+  const [g, w, h] = fit($('lanes')), narrow = w < 560, left = narrow ? 14 : Math.min(150, w * .26), x = v => left + (w - left - 16) * v / now.end, rows = [['What was played', 'played'], ['Current tracker', 'now'], ['New detector', 'new']], size = Math.max(12, Math.min(15, w / 60)); g.font = `${size}px system-ui,sans-serif`; g.textBaseline = 'middle';
   rows.forEach(([label, who], i) => {
-    const y = h * (.2 + .28 * i); g.fillStyle = COLOR.soft; g.fillText(label, 14, y); g.strokeStyle = COLOR.hair; g.lineWidth = 1; g.beginPath(); g.moveTo(left, y); g.lineTo(w - 16, y); g.stroke();
+    const y = h * (.2 + .28 * i); g.fillStyle = COLOR.soft; g.fillText(label, 14, narrow ? y - 23 : y); g.strokeStyle = COLOR.hair; g.lineWidth = 1; g.beginPath(); g.moveTo(left, y); g.lineTo(w - 16, y); g.stroke();
     const dot = (v, fill) => { g.beginPath(); g.arc(x(v), y, 4.5, 0, 7); if (fill) { g.fillStyle = COLOR[who]; g.fill(); } else { g.fillStyle = '#0a161a'; g.fill(); g.strokeStyle = COLOR.soft; g.lineWidth = 1.5; g.stroke(); } };
     if (who === 'played') return now.want.forEach(v => dot(v, true)); const q = now[who]; q.missed.forEach(v => dot(v, false)); q.good.forEach(v => dot(v, true));
     g.strokeStyle = COLOR.bad; g.lineWidth = 2; for (const v of q.extra) { g.beginPath(); g.moveTo(x(v) - 5, y - 13); g.lineTo(x(v) + 5, y - 3); g.moveTo(x(v) + 5, y - 13); g.lineTo(x(v) - 5, y - 3); g.stroke(); }
   });
-  g.fillStyle = COLOR.soft; g.fillText('●  attack      ○  missed      ×  false', left, h - 12); if (t >= 0 && t <= now.end) { g.strokeStyle = COLOR.played; g.globalAlpha = .55; g.beginPath(); g.moveTo(x(t), 8); g.lineTo(x(t), h - 28); g.stroke(); g.globalAlpha = 1; }
+  g.fillStyle = COLOR.soft; g.fillText('●  attack      ○  missed      ×  false', left, h - 12); if (started && t >= 0 && t <= now.end) { g.strokeStyle = COLOR.played; g.globalAlpha = .55; g.beginPath(); g.moveTo(x(t), 8); g.lineTo(x(t), h - 28); g.stroke(); g.globalAlpha = 1; }
 }
 
 function tell() {
@@ -64,5 +66,7 @@ function frame() { if (now) { const t = clock && started ? clock.currentTime - s
 function choose(name, listen) { chosen = name; [...$('chips').children].forEach(b => b.setAttribute('aria-pressed', b.textContent.toLowerCase() === name)); $('score').textContent = 'Listening to the table…'; setTimeout(() => { now = analyse(name); tell(); started = 0; if (listen) play(); }, 30); }
 
 for (const name of Object.keys(scenes)) { const b = document.createElement('button'); b.textContent = name[0].toUpperCase() + name.slice(1); b.onclick = () => choose(name, true); $('chips').append(b); }
-for (const [id, label] of [['new', 'New detector'], ['now', 'Current tracker'], ['table', 'Table only']]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', id === voice); b.onclick = () => { voice = id; [...$('ears').children].forEach(q => q.setAttribute('aria-pressed', q === b)); play(); }; $('ears').append(b, ' '); }
+const group = (box, options, first, pick) => { for (const [id, label] of options) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', id === first); b.onclick = () => { [...$(box).children].forEach(q => q.setAttribute('aria-pressed', q === b)); pick(id); }; $(box).append(b, ' '); } };
+group('ears', [['new', 'New detector'], ['now', 'Current tracker'], ['table', 'Table only']], voice, id => { voice = id; play(); });
+group('cameras', [['live', 'Like a live camera'], ['best', 'Best case']], camera, id => { camera = id; choose(chosen, true); });
 $('play').onclick = play; choose(chosen, false); frame();

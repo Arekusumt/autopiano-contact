@@ -1,6 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>AutoPiano · Which of these touches are notes?</title>
-<meta name="description" content="Two contact detectors watch the same synthetic hands and hear the same synthetic table, live in your browser.">
+<meta name="description" content="Two contact detectors watch the same synthetic hands and hear the same synthetic table, computed in your browser.">
+<meta property="og:title" content="AutoPiano · Which of these touches are notes?">
+<meta property="og:description" content="Two detectors watch the same synthetic hands and hear the same synthetic table. See which touches each one plays.">
+<meta property="og:image" content="https://arekusumt.github.io/autopiano/media/cover.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arekusumt.github.io/autopiano/research/contact/">
 <link rel="icon" href="../../mark.svg">
 <style>
 :root{--ink:#0c1b20;--card:#122830;--ivory:#f6f1e4;--soft:#b1c7c4;--hair:#30454a;--new:#2fae8f;--now:#cf8431;--bad:#ff7d6b}
@@ -9,13 +14,16 @@ h1{font:400 clamp(30px,5vw,46px)/1.08 Georgia,serif;letter-spacing:-.02em;margin
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}button{font:inherit;font-size:15px;color:var(--ivory);background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:7px 14px;cursor:pointer}button:hover{border-color:#77ebcc}button:focus-visible{outline:2px solid #77ebcc;outline-offset:2px}button[aria-pressed=true]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
 canvas{display:block;width:100%;border-radius:14px;background:#0a161a}#hands{aspect-ratio:1160/430}#lanes{aspect-ratio:1160/230;margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}#score{font-size:19px;min-height:3.2em;margin-top:16px}#score b{font-weight:600}table{border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:5px 18px 5px 0;border-top:1px solid var(--hair);font-weight:400}th{color:var(--soft);border:0}td{font-variant-numeric:tabular-nums}
+.by{margin:0 0 22px;font-size:15px}@media(max-width:600px){#hands{aspect-ratio:1160/560}#lanes{aspect-ratio:auto;height:210px}}
 </style>
 <main>
+<p class="by soft"><a href="../../">← AutoPiano</a> &nbsp;·&nbsp; A project by <a href="https://github.com/Arekusumt">Àlex Martos Teixidó</a>, pianist</p>
 <h1>Which of these touches are notes?</h1>
-<p>Two detectors watch the same hands and hear the same table. One is the tracker AutoPiano uses today. The other weighs what it sees against what it hears before it plays anything. Both run live in this page. The hands and the sound are synthetic, so nobody’s recording is needed.</p>
+<p>Two detectors watch the same hands and hear the same table. One is the tracker AutoPiano uses today. The other weighs what it sees against what it hears before it plays anything. Both are computed in this page. The hands and the sound are synthetic, so nobody’s recording is needed.</p>
 <div class="chips" id="chips" role="group" aria-label="Gesture"></div>
 <canvas id="hands" aria-label="Two synthetic hands seen from above"></canvas><canvas id="lanes" aria-label="Timeline of touches, with the attacks reported by each detector"></canvas>
 <div class="row"><button id="play">Play again</button><span class="soft">Listen to</span><span id="ears" role="group" aria-label="Sound"></span></div>
+<div class="row"><span class="soft">New detector’s picture</span><span id="cameras" role="group" aria-label="New detector’s picture"></span></div>
 <div id="score" aria-live="polite"></div>
-<p class="soft">The current tracker is shown at 60, 30 or 20 frames per second, whichever suits it best in each scene, and with its best constant delay. Synthetic hands are easier than real ones. <a href="https://github.com/Arekusumt/autopiano/tree/main/research/contact#readme">Results on real recordings, and where the new detector fails</a>.</p>
+<p class="soft">“Like a live camera” delays the picture by 40 ms and gives the new detector only the positions of the joints. “Best case” keeps the picture in time and adds the motion of each joint between frames. “Somebody knocks on the table” shows the difference. The current tracker is shown at 60, 30 or 20 frames per second, whichever suits it best in each scene, and with its best constant delay. These hands are synthetic, so the counts are a demonstration and not a measurement. <a href="https://github.com/Arekusumt/autopiano/tree/main/research/contact#readme">Results on real recordings, and where the new detector fails</a>.</p>
 </main><script type="module" src="demo.js"></script></html>
