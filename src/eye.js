@@ -1,9 +1,10 @@
 'use strict';
 // The eye: ten small predictions per video frame, "will this finger touch in d frames?".
 //
-// One hidden layer shared by all fingers and all lead times. It was trained with the
-// microphone as the only teacher: a tap says that some finger of a hand landed, never
-// which one, and a noisy-OR likelihood lets the network find the finger by itself.
+// One hidden layer shared by all fingers and all lead times. Its main teacher was the
+// microphone: a tap says that some finger landed, never which one, and a noisy-OR
+// likelihood lets the network find the finger by itself. The hand came from the score in
+// Bach. In Liszt a first network, trained on Bach, helped to choose the taps and the hand.
 //
 // Leads run from -3 (the contact is already 50 ms old, all evidence is in) to +12
 // (it is still 200 ms away). The live camera is late, so the application must read

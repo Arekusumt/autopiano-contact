@@ -5,9 +5,11 @@
 //
 // The eye alone knows who is moving; the ear alone knows exactly when something knocked.
 // Neither may play a note by itself: a knock with still hands stays silent, and so does a
-// finger that comes back to rest without touching. A very sure eye can overrule a quiet
-// ear, which is what a pianissimo needs. There is no refractory period shared by both
-// hands. A trill, a rolled chord or a late melody over its bass are separate events.
+// finger that comes back to rest without touching. That needs a picture in time. 40 ms late,
+// the eye can only predict, and a third or more of foreign knocks over resting hands play.
+// A very sure eye can overrule a quiet ear, which is what a pianissimo needs. There is no
+// refractory period shared by both hands. A trill, a rolled chord or a late melody over its
+// bass are separate events.
 //
 // Two clocks. Contacts happen in the camera's clock, knocks in the microphone's. `lag` is
 // how late the same event appears in the sound: +0.11 s in our phone recordings, negative
