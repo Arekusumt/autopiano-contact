@@ -14,13 +14,13 @@ I recorded eleven excerpts two days after the training takes: Bach, Liszt, Scria
 |---|---:|---:|---:|---:|---:|
 | Current tracker at its best frame rate, 30 fps | 67.3 % | 82.8 % | 74.2 % (71.3 to 76.9) | 62.7 % | 3 |
 | Current tracker, tap required | 99.1 % | 74.1 % | 84.8 % (82.3 to 87.2) | 39.6 % | 5 |
-| **New detector** | **95.9 %** | **95.5 %** | **95.7 % (94.8 to 96.6)** | **90.8 %** | **0** |
-| New detector, camera 40 ms late | 95.3 % | 97.8 % | 96.5 % (95.5 to 97.5) | 94.3 % | 0 |
+| **New detector, on the recording** | **95.9 %** | **95.5 %** | **95.7 % (94.8 to 96.6)** | **90.8 %** | **0** |
+| New detector, as if live (picture 40 ms late) | 95.3 % | 97.8 % | 96.5 % (95.5 to 97.5) | 94.3 % | 0 |
 | Microphone alone | 98.1 % | 98.6 % | 98.4 % (97.4 to 99.2) | 96.0 % | 0 |
 
-The new detector places an attack with a median error of 4 ms. Its 95th percentile is 21 ms. In music this dense, detections shifted at random still score between 39 and 49 %, so that is the floor to compare with.
+Against the knock on the recording, the new detector has a median timing error of 4 ms and a 95th percentile of 21 ms. In music this dense, detections shifted at random still score between 39 and 49 %, so that is the floor to compare with.
 
-**The microphone alone wins while I play in a quiet room**, by 2.6 points. The reference counts knocks that can be heard, which favours it, and nobody else was making noise. The picture earns its place when something else sounds. Between excerpts, with my hands mostly out of the picture, the microphone alone reported 84 attacks in 75 seconds. The new detector reported 5, all within a second of the music.
+**The microphone alone wins while I play in a quiet room**, by 2.6 points. The reference counts knocks that can be heard, which favours it, and nobody else was making noise. The picture earns its place when something else sounds. Between excerpts, with my hands mostly out of the picture, the microphone alone reported 84 attacks in 75 seconds. The new detector reported 5. Two of those were real: the opening notes of the first excerpt, which my own reference had marked as rest.
 
 ## How it decides
 
@@ -37,7 +37,7 @@ flowchart LR
 |---|---|
 | The microphone teaches the eye | A knock says that some finger landed, without saying which one. The network learns from that hint alone, so nobody had to label a frame. |
 | Evidence adds up | A clear knock can rescue a finger the camera barely saw. A finger that stops in the air needs more than its own motion. |
-| Time comes from the sound | A camera frame lasts 17 to 33 ms, so its timing wobbles. In [one study](https://doi.org/10.1145/2986416.2986428), musicians rated 10 ms of unsteady delay clearly worse than no delay. |
+| Time comes from the sound | A camera frame lasts 17 to 33 ms, so its timing wobbles. In [one study](https://doi.org/10.1145/2986416.2986428), performers rated 10 ms of unsteady delay clearly worse than no delay. |
 | No waiting period shared by both hands | A bass note and a melody note 50 ms apart are two attacks. |
 | Neighbouring fingers are seen together | In pianists’ tapping, [the mechanics of adjacent fingers](https://link.springer.com/article/10.1007/s00221-006-0760-8) shape each other’s motion. |
 
@@ -51,9 +51,13 @@ flowchart LR
 
 ## How it was checked
 
-The reference comes from the score, the sound and the abrupt stop of each finger, never from the network. Events with only one kind of evidence count neither for nor against anybody. For Bach there is also a reference built without any sound: F1 is 87.3 % for the new detector, 86.2 % for the microphone alone, and 69.4 % for the current tracker or 79.2 % with a tap required.
+The reference comes from the sound, the abrupt stop of each finger and, for Bach, the score. It never uses the network. Events with only one kind of evidence count neither for nor against anybody. Its knocks were found offline with the same statistic the new detector listens with, which favours the new detector and the microphone. For Bach there is also a reference built without any sound: F1 is 87.3 % for the new detector, 86.2 % for the microphone alone, and 69.4 % for the current tracker or 79.2 % with a tap required.
 
-I also listened blind to pairs of clips with the same picture, piano, volume and pedal. I preferred the new detector in two passages and heard no difference in the third. My answers did not support two timing corrections proposed during the analysis, so neither has been applied.
+After the run I found that my alignment with the score had slipped by a few notes in parts of Bach. I repeated the count without using the score at all. The order did not change: 75.0 % for the current tracker, 87.5 % with a tap required, 96.2 % for the new detector and 99.8 % for the microphone alone.
+
+In these phone recordings the picture runs about 0.12 seconds ahead of the sound, which a live camera never does. The row marked “as if live” removes that advantage and delays the picture by 40 ms instead.
+
+I also listened blind to pairs of clips with the same picture, piano, volume and pedal. I preferred the new detector in two passages and heard no difference in the third. The same test was too blunt to settle two timing corrections proposed during the analysis, so neither has been applied.
 
 ## Run it
 
