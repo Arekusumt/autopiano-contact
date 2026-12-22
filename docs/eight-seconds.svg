@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Eight seconds of Bach played on a bare table, as heard by two detectors</title>
+<desc id="d">39 attacks were played. Dots are attacks found, circles are missed, crosses are false attacks.</desc><rect width="960" height="330" rx="16" fill="#0c1b20"/><text x="28" y="44" fill="#f6f1e4" font-family="Georgia,serif" font-size="25">Eight seconds of Bach on a bare table</text><text x="28" y="68" fill="#b1c7c4" font-size="14">One development take. The network had not been trained on it.</text>
+<text x="28" y="115" fill="#f6f1e4" font-size="16">Played</text><line x1="190" x2="762" y1="110" y2="110" stroke="#30454a"/>
+<circle cx="210.5" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="222.8" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="234.4" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="249.4" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="263.8" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="276.7" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="291.6" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="306.4" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="323.3" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="334.8" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="346.6" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="359.6" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="373.7" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="386.0" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="393.2" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="400.5" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="415.6" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="428.6" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="440.5" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="453.5" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="466.5" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="481.2" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="492.9" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="512.2" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="529.3" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="544.2" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="554.4" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="565.7" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="580.3" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="592.8" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="605.9" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="621.1" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="635.6" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="650.3" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="661.0" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="674.8" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="702.0" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="715.4" cy="110" r="5" fill="#f6f1e4"/>
+<circle cx="746.8" cy="110" r="5" fill="#f6f1e4"/>
+<text x="786" y="115" fill="#b1c7c4" font-size="15">39 attacks</text>
+<text x="28" y="180" fill="#f6f1e4" font-size="16">Current tracker</text><line x1="190" x2="762" y1="175" y2="175" stroke="#30454a"/>
+<circle cx="393.2" cy="175" r="5" fill="#0c1b20" stroke="#b1c7c4" stroke-width="1.6"/>
+<circle cx="554.4" cy="175" r="5" fill="#0c1b20" stroke="#b1c7c4" stroke-width="1.6"/>
+<circle cx="605.9" cy="175" r="5" fill="#0c1b20" stroke="#b1c7c4" stroke-width="1.6"/>
+<circle cx="650.3" cy="175" r="5" fill="#0c1b20" stroke="#b1c7c4" stroke-width="1.6"/>
+<circle cx="715.4" cy="175" r="5" fill="#0c1b20" stroke="#b1c7c4" stroke-width="1.6"/>
+<circle cx="210.9" cy="175" r="5" fill="#cf8431"/>
+<circle cx="220.3" cy="175" r="5" fill="#cf8431"/>
+<circle cx="234.2" cy="175" r="5" fill="#cf8431"/>
+<circle cx="249.4" cy="175" r="5" fill="#cf8431"/>
+<circle cx="264.6" cy="175" r="5" fill="#cf8431"/>
+<circle cx="278.6" cy="175" r="5" fill="#cf8431"/>
+<circle cx="293.7" cy="175" r="5" fill="#cf8431"/>
+<circle cx="306.6" cy="175" r="5" fill="#cf8431"/>
+<circle cx="322.9" cy="175" r="5" fill="#cf8431"/>
+<circle cx="338.0" cy="175" r="5" fill="#cf8431"/>
+<circle cx="345.0" cy="175" r="5" fill="#cf8431"/>
+<circle cx="361.4" cy="175" r="5" fill="#cf8431"/>
+<circle cx="374.2" cy="175" r="5" fill="#cf8431"/>
+<circle cx="384.7" cy="175" r="5" fill="#cf8431"/>
+<circle cx="399.9" cy="175" r="5" fill="#cf8431"/>
+<circle cx="416.2" cy="175" r="5" fill="#cf8431"/>
+<circle cx="426.7" cy="175" r="5" fill="#cf8431"/>
+<circle cx="440.7" cy="175" r="5" fill="#cf8431"/>
+<circle cx="453.5" cy="175" r="5" fill="#cf8431"/>
+<circle cx="464.0" cy="175" r="5" fill="#cf8431"/>
+<circle cx="481.5" cy="175" r="5" fill="#cf8431"/>
+<circle cx="493.2" cy="175" r="5" fill="#cf8431"/>
+<circle cx="511.8" cy="175" r="5" fill="#cf8431"/>
+<circle cx="527.0" cy="175" r="5" fill="#cf8431"/>
+<circle cx="544.5" cy="175" r="5" fill="#cf8431"/>
+<circle cx="566.6" cy="175" r="5" fill="#cf8431"/>
+<circle cx="577.1" cy="175" r="5" fill="#cf8431"/>
+<circle cx="590.0" cy="175" r="5" fill="#cf8431"/>
+<circle cx="619.1" cy="175" r="5" fill="#cf8431"/>
+<circle cx="633.1" cy="175" r="5" fill="#cf8431"/>
+<circle cx="658.8" cy="175" r="5" fill="#cf8431"/>
+<circle cx="675.1" cy="175" r="5" fill="#cf8431"/>
+<circle cx="700.8" cy="175" r="5" fill="#cf8431"/>
+<circle cx="747.4" cy="175" r="5" fill="#cf8431"/>
+<path d="M198.9 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M236.2 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M252.6 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M266.6 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M281.7 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M310.9 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M326.0 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M349.4 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M404.2 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M499.8 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M515.0 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M529.0 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M595.5 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M606.0 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M621.1 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M636.3 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M681.8 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M721.4 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M730.8 154l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<text x="786" y="172" fill="#f6f1e4" font-size="15">34 of 39 found</text><text x="786" y="192" fill="#b1c7c4" font-size="15">19 false</text>
+<text x="28" y="245" fill="#f6f1e4" font-size="16">New detector</text><line x1="190" x2="762" y1="240" y2="240" stroke="#30454a"/>
+<circle cx="453.5" cy="240" r="5" fill="#0c1b20" stroke="#b1c7c4" stroke-width="1.6"/>
+<circle cx="210.3" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="222.8" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="234.4" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="248.8" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="263.7" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="276.6" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="291.0" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="306.1" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="322.7" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="334.7" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="345.7" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="359.1" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="373.3" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="385.1" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="393.1" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="402.3" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="414.7" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="428.0" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="440.1" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="466.4" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="481.2" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="492.8" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="512.0" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="529.2" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="544.3" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="554.4" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="565.6" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="580.3" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="592.6" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="605.9" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="621.0" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="635.6" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="650.3" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="661.0" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="674.8" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="702.0" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="715.5" cy="240" r="5" fill="#2fae8f"/>
+<circle cx="746.8" cy="240" r="5" fill="#2fae8f"/>
+<path d="M393.3 219l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<path d="M444.5 219l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2" fill="none"/>
+<text x="786" y="237" fill="#f6f1e4" font-size="15">38 of 39 found</text><text x="786" y="257" fill="#b1c7c4" font-size="15">2 false</text>
+<text x="196.0" y="282" fill="#b1c7c4" font-size="13" text-anchor="middle">0 s</text>
+<text x="336.0" y="282" fill="#b1c7c4" font-size="13" text-anchor="middle">2 s</text>
+<text x="476.0" y="282" fill="#b1c7c4" font-size="13" text-anchor="middle">4 s</text>
+<text x="616.0" y="282" fill="#b1c7c4" font-size="13" text-anchor="middle">6 s</text>
+<text x="756.0" y="282" fill="#b1c7c4" font-size="13" text-anchor="middle">8 s</text>
+<g font-size="14" fill="#b1c7c4"><circle cx="202" cy="307" r="5" fill="#b1c7c4"/><text x="214" y="312">found within 50 ms</text><circle cx="372" cy="307" r="5" fill="none" stroke="#b1c7c4" stroke-width="1.6"/><text x="384" y="312">missed</text><path d="M463 302l10 10m0 -10l-10 10" stroke="#ff7d6b" stroke-width="2.2"/><text x="482" y="312">false</text></g></svg>

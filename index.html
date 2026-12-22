@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>AutoPiano · Which of these touches are notes?</title>
+<meta name="description" content="Two contact detectors watch the same synthetic hands and hear the same synthetic table, live in your browser.">
+<link rel="icon" href="../../mark.svg">
+<style>
+:root{--ink:#0c1b20;--card:#122830;--ivory:#f6f1e4;--soft:#b1c7c4;--hair:#30454a;--new:#2fae8f;--now:#cf8431;--bad:#ff7d6b}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--ivory);font:17px/1.55 system-ui,"Segoe UI",sans-serif}main{max-width:980px;margin:0 auto;padding:34px 20px 70px}
+h1{font:400 clamp(30px,5vw,46px)/1.08 Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}p{max-width:66ch;margin:.5em 0}.soft{color:var(--soft)}a{color:#77ebcc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}button{font:inherit;font-size:15px;color:var(--ivory);background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:7px 14px;cursor:pointer}button:hover{border-color:#77ebcc}button:focus-visible{outline:2px solid #77ebcc;outline-offset:2px}button[aria-pressed=true]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+canvas{display:block;width:100%;border-radius:14px;background:#0a161a}#hands{aspect-ratio:1160/430}#lanes{aspect-ratio:1160/230;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}#score{font-size:19px;min-height:3.2em;margin-top:16px}#score b{font-weight:600}table{border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:5px 18px 5px 0;border-top:1px solid var(--hair);font-weight:400}th{color:var(--soft);border:0}td{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<h1>Which of these touches are notes?</h1>
+<p>Two detectors watch the same hands and hear the same table. One is the tracker AutoPiano uses today. The other weighs what it sees against what it hears before it plays anything. Both run live in this page. The hands and the sound are synthetic, so nobody’s recording is needed.</p>
+<div class="chips" id="chips" role="group" aria-label="Gesture"></div>
+<canvas id="hands" aria-label="Two synthetic hands seen from above"></canvas><canvas id="lanes" aria-label="Timeline of touches, with the attacks reported by each detector"></canvas>
+<div class="row"><button id="play">Play again</button><span class="soft">Listen to</span><span id="ears" role="group" aria-label="Sound"></span></div>
+<div id="score" aria-live="polite"></div>
+<p class="soft">The current tracker is shown at 60, 30 or 20 frames per second, whichever suits it best in each scene, and with its best constant delay. Synthetic hands are easier than real ones. <a href="https://github.com/Arekusumt/autopiano/tree/main/research/contact#readme">Results on real recordings, and where the new detector fails</a>.</p>
+</main><script type="module" src="demo.js"></script></html>

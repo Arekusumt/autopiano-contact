@@ -1,6 +1,7 @@
 // The one run that counts. Both trackers on sessions neither was tuned on. usage: node bench/heldout.mjs DIR name,name[,...] [model.json]
 import fs from 'node:fs';
-import { load, run, merge } from './replay.mjs';
+import { load } from './files.mjs';
+import { run, merge } from './replay.mjs';
 import { runBaseline, bestShift } from './baseline.mjs';
 import { runEar } from './ear.mjs';
 import { score, sum, rateInterval, pair } from './metrics.mjs';
@@ -16,6 +17,8 @@ const judge = (s, times, truth, tolerance, spans) => {
 };
 const live = { latency: .04 }, thirty = { latency: .05, every: 2 }, trackers = {
   'current tracker, sensitivity .5': s => runBaseline(s, { offset: s.lag }).hits.map(h => h.time),
+  'current tracker, 30 fps': s => runBaseline(s, { offset: s.lag, every: 2 }).hits.map(h => h.time),
+  'current tracker, 20 fps': s => runBaseline(s, { offset: s.lag, every: 3 }).hits.map(h => h.time),
   'current tracker, tap required': s => runBaseline(s, { offset: s.lag, requireTap: true }).hits.map(h => h.time),
   'ear alone': s => runEar(s, { bar: .5 }).hits.map(h => h.time),
   'new, recording': s => run(s, make(s, PRESET)).hits.map(h => h.time),
