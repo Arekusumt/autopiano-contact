@@ -5,12 +5,13 @@ import { pair } from './metrics.mjs';
 
 // offset: seconds added to the sound so that both clocks agree. The tracker was written
 // for one clock, so 0 reproduces the application and session.lag gives it a fair start.
-export function runBaseline(session, { every = 1, sensitivity = .5, requireTap = false, offset = 0, hearing = true } = {}) {
+// shorten: does nothing until lift-rule.patch has been applied to src/contact.js.
+export function runBaseline(session, { every = 1, sensitivity = .5, requireTap = false, offset = 0, hearing = true, shorten = 0 } = {}) {
   const tracker = new globalThis.ContactTracker(), loud = session.loud ??= peaks(session), hits = [], offs = []; let before = null;
   session.frames.forEach((f, i) => {
     if (i % every) return;
     const from = (before ?? f.time - every / 60) + offset, to = f.time + offset; before = f.time;
-    const answer = tracker.update(f.hands, f.time, hearing ? loud(from, to) : 0, sensitivity, requireTap);
+    const answer = tracker.update(f.hands, f.time, hearing ? loud(from, to) : 0, sensitivity, requireTap, shorten, session.height / session.width);
     for (const h of answer.hits) hits.push({ time: f.time, id: h.id, confirmed: h.confirmed, amp: h.amp });
     for (const id of answer.offs) offs.push({ id, time: f.time });
   });

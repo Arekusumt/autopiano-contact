@@ -1,0 +1,34 @@
+diff --git a/src/contact.js b/src/contact.js
+--- a/src/contact.js
++++ b/src/contact.js
+@@ -9,7 +9,9 @@ class Tracker{
+     this.history=new Map();this.lastSound=-Infinity;this.lastStrike=-Infinity;
+     this.floor=.002;this.previous=0;this.pulse=null;this.centers=[];
+   }
+-  update(hands,t,peak,sensitivity=.5,requireTap=false){
++  // shorten: how much a finger must lose between knuckle and tip, in palm widths and within
++  // .1 s, before it may strike. A lifted finger gets longer instead. 0 changes nothing.
++  update(hands,t,peak,sensitivity=.5,requireTap=false,shorten=0,aspect=9/16){
+     const cut=.54-.34*sensitivity;
+     const audio=peak>Math.max(.0014,this.floor*(1.55+.85*(.5-sensitivity)),this.previous*1.45)&&t-this.lastSound>.068;
+     this.floor=Math.max(.00018,.94*this.floor+.06*Math.min(this.floor*1.32,peak));
+@@ -42,7 +44,10 @@ class Tracker{
+         const vel=ok?clamp(travel/dt,-5,5):0;
+         const v=ok?.62*vel+.38*prev.v:0;
+         const decel=ok?prev.v-v:0;
+-        const state={t,v,vel,travel,y,z,last:ok?prev.last:-10,held:ok&&prev.held,
++        const joint=+id.slice(2),knuckle=hand[joint===4?2:joint-3];
++        const length=Math.hypot(pt.x-knuckle.x,(pt.y-knuckle.y)*aspect)/span;
++        const lengths=[...(ok?prev.lengths:[]).filter(l=>t-l.t<=.1+1e-6),{t,length}];
++        const state={t,v,vel,travel,y,z,lengths,last:ok?prev.last:-10,held:ok&&prev.held,
+           since:ok?prev.since:t,depth:ok?prev.depth+travel:0,top:ok?prev.top:0};
+         this.history.set(id,state);
+         const tip={id,x:pt.x,y:pt.y,state,speed:Math.max(0,ok?prev.v:0,v),phase:'rest'};
+@@ -65,6 +70,7 @@ class Tracker{
+         const stop=prev.vel>cut*.68&&prev.travel>.008&&vel>=-cut*1.3&&decel>cut*.2;
+         const lift=vel< -cut*1.3;
+         tip.phase=lift?'lift':approach?'down':'rest';
++        if(Math.max(...lengths.map(l=>l.length))-length<shorten)continue;
+         if(!approach&&!stop&&!(prev.vel>cut*1.35&&prev.travel>.016))continue;
+         // With a mic the evidence must agree. Each transient can be spent
+         // only once, even when it arrives one frame before the finger stops.

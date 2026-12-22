@@ -46,8 +46,26 @@ flowchart LR
 - **Other people’s knocks.** I laid the soundtrack of one take over the hands of another. The detector played 20 to 36 % of the foreign knocks, and 44 to 61 % with the camera 40 ms late.
 - **Soft notes.** One in eleven of the quietest third is lost. In the synthetic diminuendo it drops the last three of 24, which the current tracker keeps.
 - **Rest is not measured yet.** My target was less than one false attack per minute. Hands were in view for only 9 of the 75 seconds between excerpts, too little to claim any rate.
-- **Fingers are named but not verified.** I have no labels for which finger struck.
+- **It often names the wrong finger.** In 11 strikes where I confirmed the finger, the detector agreed in 7, always with the correct hand. With the picture 40 ms late it agreed in 5 of 12. The current tracker agreed in 2 of 8. That is not enough to choose a key by finger.
+- **Some lifts still sound.** Of nine false notes that I reviewed, five were fingers lifting.
 - **One pianist, one table, one overhead camera.** The weights come from four takes of Bach and Liszt.
+
+## What my own labels showed
+
+I judged 44 short clips without knowing which detector each one came from. The six sampled attacks that the current tracker had missed and the new one had found were all real strikes. None of the current tracker's eight sampled false notes was. In seven of them the finger was lifting and in the other it was changing position.
+
+Of nine attacks that the new detector had supposedly missed, I confirmed four. The labels are few and not perfect: two of six moments taken at random also got the answer “another finger strikes”.
+
+Seen from above, a finger that strikes gets shorter, because its tip travels towards the palm. A finger that lifts gets longer. In 97 % of the comparisons between a strike and a lift from my labels, the strike had shortened the finger more (14 strikes, 19 lifts).
+
+So I tried that rule on the current tracker. It needs nothing but the hand landmarks. With lifts out of the way, the tracker can also run at its highest sensitivity. The setting was chosen on the training takes. Session 02 had already been used once, so this is a second look and not an independent test.
+
+| Current tracker, 30 fps | Precision | Recall | F1 | False notes | Quietest third found | False notes in a 3 s pause |
+|---|---:|---:|---:|---:|---:|---:|
+| As it is | 67.3 % | 82.8 % | 74.2 % | 513 | 62.7 % | 3 |
+| The finger must shorten first, highest sensitivity | 88.1 % | 71.8 % | 79.1 % | 124 | 44.8 % | 0 |
+
+Raising the sensitivity without the rule leaves 477 false notes, so the rule does the work. It buys silence and pays with quiet notes. It is available as a [small patch](bench/lift-rule.patch) that changes nothing until it is switched on.
 
 ## How it was checked
 
@@ -85,6 +103,6 @@ It needs only the hand landmarks that the instrument already computes. With thos
 
 ## Who did what
 
-I set the question, played every take, chose what counts as a mistake and judged the result by ear. Two AI coding agents worked on separate branches under my direction. One maintains the instrument. Claude Code was asked to challenge it, proposed this method and wrote the code.
+I set the question, played every take, chose what counts as a mistake, labelled 44 moments blind and judged the result by ear. Two AI coding agents worked on separate branches under my direction. One maintains the instrument. Claude Code was asked to challenge it, proposed this method and wrote the code.
 
 [Development log](../../DEVELOPMENT.md) · [Experiment plan](../../EXPERIMENTS.md) · [AutoPiano](../../README.md)
