@@ -1,12 +1,14 @@
 # Which of these touches are notes?
 
-AutoPiano turns a bare table into a piano. A resting finger, a finger that hovers and a finger that plays look almost the same from above, so the instrument sometimes plays notes I never meant. This experiment asks a second detector to do better than the one the instrument uses today.
+[![checks](https://github.com/Arekusumt/autopiano-contact/actions/workflows/checks.yml/badge.svg)](https://github.com/Arekusumt/autopiano-contact/actions/workflows/checks.yml)
+
+[AutoPiano](https://github.com/Arekusumt/autopiano) turns a bare table into a piano. A resting finger, a finger that hovers and a finger that plays look almost the same from above, so the instrument sometimes plays notes I never meant. This experiment asks a second detector to do better than the one the instrument uses today.
 
 I set the question, played the music and judged the results. Claude Code, an AI coding agent, proposed the method and wrote the code under my direction.
 
 ![Eight seconds of Bach. 39 attacks were played. The current tracker finds 34 and adds 19 false ones. The new detector finds 38 and adds 2.](docs/eight-seconds.svg)
 
-**[Try both detectors in your browser](https://arekusumt.github.io/autopiano/research/contact/)** · synthetic hands and sound, nothing to install
+**[Try both detectors in your browser](https://arekusumt.github.io/autopiano-contact/)** · synthetic hands and sound, nothing to install
 
 ## Result on a session it had never seen
 
@@ -78,7 +80,7 @@ So that rule was tried on the current tracker: a finger must have shortened just
 
 The rule alone leaves 180 false notes. The highest sensitivity without the rule leaves 477. So the rule does most of the work. It buys silence and pays with quiet notes.
 
-It is available as a [small patch](bench/lift-rule.patch) that changes nothing until it is switched on. Run `git apply research/contact/bench/lift-rule.patch` and pass `0.05`, in palm widths, as the sixth argument of `update()`. The table uses that value with sensitivity 1.
+It is available as a [small patch](bench/lift-rule.patch) that changes nothing until it is switched on. Run `git apply bench/lift-rule.patch` and pass `0.05`, in palm widths, as the sixth argument of `update()`. The table uses that value with sensitivity 1.
 
 ## How it was checked
 
@@ -99,19 +101,19 @@ I also listened blind to three pairs of clips with the same picture, piano, volu
 ## Run it
 
 ```sh
-node research/contact/run.mjs            # 36 checks, no dependencies
-node research/contact/bench/scenes.mjs   # 15 gestures through both detectors
+node run.mjs            # 36 checks, no dependencies
+node bench/scenes.mjs   # 15 gestures through both detectors
 ```
 
 My recordings are private, so the tables above cannot be regenerated from this repository. The code that produced the first one is [here](bench/heldout.mjs), with its [confidence intervals](bench/uncertainty.mjs).
 
 ## Use it in the instrument
 
-`ContactDetector` answers the same `update()` call as [`src/contact.js`](../../src/contact.js), so either can sit behind the interface.
+`ContactDetector` answers the same `update()` call as [`src/contact.js`](src/contact.js), so either can sit behind the interface. That file is AutoPiano's current tracker, copied here unchanged so that the comparison runs on its own. The example assumes that this repository sits next to AutoPiano.
 
 ```js
-import { ContactDetector } from './research/contact/src/detector.js';
-import model from './research/contact/src/model.js';
+import { ContactDetector } from '../autopiano-contact/src/detector.js';
+import model from '../autopiano-contact/src/model.js';
 
 const lag = -0.05;   // first guess in seconds, negative when the picture arrives after the sound
 const detector = new ContactDetector(model, { width, height, rate: audio.sampleRate, lag });
@@ -125,4 +127,6 @@ It needs only the hand landmarks that the instrument already computes. With thos
 
 I set the question and the target, asked for a session to be kept back before any tuning, played every take, chose what counts as a mistake, labelled 44 moments blind and judged the result by ear. Two AI coding agents worked on separate branches under my direction. One maintains the instrument. Claude Code was asked to challenge it. It proposed this method, wrote the code, built the reference and ran the comparisons.
 
-[Development log](../../DEVELOPMENT.md) · [Experiment plan](../../EXPERIMENTS.md) · [AutoPiano](../../README.md)
+This experiment began inside AutoPiano and moved here with its history on 24 December 2026.
+
+[Log of the experiment](LOG.md) · [AutoPiano's development log](https://github.com/Arekusumt/autopiano/blob/main/DEVELOPMENT.md) · [Experiment plan](https://github.com/Arekusumt/autopiano/blob/main/EXPERIMENTS.md) · [AutoPiano](https://github.com/Arekusumt/autopiano)

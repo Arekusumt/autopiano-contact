@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import '../../../src/contact.js';
+import '../src/contact.js';
 import { play } from '../bench/scenes.mjs';
 import { random, session } from '../bench/synth.mjs';
 import { run, merge } from '../bench/replay.mjs';

@@ -1,5 +1,5 @@
-// The current tracker (src/contact.js) behind the same bench, untouched.
-import '../../../src/contact.js';
+// The current tracker (src/contact.js, copied unchanged from AutoPiano) behind the same bench.
+import '../src/contact.js';
 import { peaks } from './replay.mjs';
 import { pair } from './metrics.mjs';
 

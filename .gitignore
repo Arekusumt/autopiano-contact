@@ -1,0 +1,13 @@
+.*
+!.gitignore
+!.nojekyll
+node_modules/
+*.log
+*.tmp
+*.zip
+*.mov
+VID*
+*private*
+privat/
+tmp/
+
